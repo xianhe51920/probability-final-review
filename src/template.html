@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>概率论睡前复习</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="概率论与数理统计期末复习：一次一个知识点，练习一次一小步。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>
+:root{--bg:#211a2b;--up:#30263d;--ink:#f4ecf0;--dim:#b9abc0;--hot:#f08a6b;--on:#2a1410;--ok:#8fd3b0;--line:#4a3d59;color-scheme:dark}
+:root.day{--bg:#fff;--up:#f5eef7;--ink:#2a1f35;--dim:#6b5c78;--hot:#c2502d;--on:#fff;--ok:#1d7a50;--line:#dccfe2;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button,a.row{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:8px 18px;background:var(--up)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+button.hot{background:var(--hot);color:var(--on);font-weight:700}
+button:disabled{opacity:.35}
+#app{max-width:640px;min-height:100%;margin:auto;display:flex;flex-direction:column;padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;gap:8px;padding:12px 0;color:var(--dim);font-size:15px}
+header span{flex:1}
+header button{min-height:44px;padding:4px 14px;font-size:15px}
+h1{font-size:34px;line-height:1.2;margin:8px 0 4px}
+h2{font-size:27px;line-height:1.3;margin:12px 0 14px}
+h3{font-size:18px;margin:30px 0 4px}
+p{margin:0 0 14px}
+.dim{color:var(--dim);font-size:15px}
+.bell{display:block;width:calc(100% + 40px);margin:4px -20px 0}
+a.row{display:flex;gap:12px;align-items:center;min-height:56px;padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none}
+a.row b{flex:1;font-weight:500}
+a.row i{font-style:normal;color:var(--dim);font-size:15px;white-space:nowrap}
+a.row i.ok{color:var(--ok)}a.row i.no{color:var(--hot)}
+main{flex:1;padding-bottom:24px}
+.f{background:var(--up);border-radius:16px;padding:14px 12px;margin:0 0 16px;overflow-x:auto}
+.f .katex-display{margin:8px 0}
+.katex{font-size:1.1em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:8px 0}
+.scroll{overflow-x:auto;margin:0 0 16px}
+table{border-collapse:collapse;width:100%;text-align:center}
+th,td{border:1px solid var(--line);padding:8px 6px}
+th{background:var(--up);font-weight:600}
+.step{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.step b{display:block;font-weight:600;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;margin-bottom:10px;padding:12px 16px;overflow-x:auto}
+.opt.ok{outline:2px solid var(--ok)}.opt.no{outline:2px solid var(--hot)}
+footer{position:sticky;bottom:0;background:var(--bg);display:flex;gap:10px;padding:12px 0 max(14px,env(safe-area-inset-bottom))}
+footer button{flex:1}footer .hot{flex:2}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+{
+const D=/*DATA*/;
+const app=document.getElementById('app'),K='gailv-review';
+let S={read:{},q:{},day:false};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const theme=()=>document.documentElement.classList.toggle('day',S.day);
+const total=D.mods.reduce((n,m)=>n+m.p.length,0);
+const go=h=>{location.hash=h};
+const top=(t,back)=>`<header>${back?'<button data-go="">目录</button>':''}<span>${t}</span><button id="theme">${S.day?'夜间':'白天'}</button></header>`;
+const nums=()=>D.mods.map((m,i)=>m.p.filter((_,j)=>S.read[i+'-'+j]).length);
+
+const fit=()=>app.querySelectorAll('.katex-display').forEach(e=>{const k=e.firstElementChild;k.style.fontSize='';if(e.scrollWidth>e.clientWidth)k.style.fontSize=(1.1*e.clientWidth/e.scrollWidth*.98).toFixed(3)+'em'});
+function home(){
+  const n=nums(),done=n.reduce((a,b)=>a+b,0),got=D.qs.filter((_,i)=>S.q[i]===1).length;
+  let d='';for(let x=0;x<=400;x+=8)d+=`L${x} ${(150-125*Math.exp(-(((x-200)/75)**2)/2)).toFixed(1)}`;
+  const w=400*done/total;
+  app.innerHTML=top('')+`<main><h1>概率论睡前复习</h1><p class="dim">讲解看了 ${done} / ${total} 条，练习会了 ${got} / ${D.qs.length} 道</p>
+  <svg class="bell" viewBox="0 0 400 160" role="img" aria-label="看过的讲解越多，曲线下面填得越满"><defs><clipPath id="c"><rect width="${w}" height="160"/></clipPath></defs>
+  <path d="M0 150${d}L400 150Z" fill="var(--up)"/><path d="M0 150${d}L400 150Z" fill="var(--hot)" clip-path="url(#c)"/><path d="M0 150H400" stroke="var(--line)" stroke-width="2"/></svg>
+  <h3>换数重做错题</h3><p class="dim">最要紧的排在前面。困了就只做前三道。</p>
+  ${D.qs.map((q,i)=>`<a class="row" href="#q/${i}"><b>${q.t}</b>${S.q[i]===1?'<i class="ok">会了</i>':S.q[i]===0?'<i class="no">再看看</i>':'<i>没做</i>'}</a>`).join('')}
+  <h3>一条一条看讲解</h3>
+  ${D.mods.map((m,i)=>{let j=m.p.findIndex((_,j)=>!S.read[i+'-'+j]);return `<a class="row" href="#m/${i}/${j<0?0:j}"><b>${m.t}</b><i class="${n[i]===m.p.length?'ok':''}">${n[i]} / ${m.p.length}</i></a>`}).join('')}
+  </main>`;
+}
+function point(i,j){
+  const m=D.mods[i],p=m.p[j];S.read[i+'-'+j]=1;save();
+  const last=j===m.p.length-1,next=last?(i<D.mods.length-1?`m/${i+1}/0`:''):`m/${i}/${j+1}`;
+  const prev=j?`m/${i}/${j-1}`:i?`m/${i-1}/${D.mods[i-1].p.length-1}`:'';
+  app.innerHTML=top(`${m.t} ${j+1} / ${m.p.length}`,1)+`<main><h2>${p.t}</h2>${p.b}</main>
+  <footer><button data-go="${prev}" ${i||j?'':'disabled'}>上一条</button><button class="hot" data-go="${next}">${last?(next?'下一块':'看完啦'):'下一条'}</button></footer>`;
+}
+function quiz(i){
+  const q=D.qs[i];let k=0,pick=-1;
+  const next=i<D.qs.length-1?`q/${i+1}`:'';
+  const draw=()=>{
+    const fin=q.o?pick>=0:k===q.s.length*2-1;
+    let h='';
+    if(q.o){h=q.o.map((o,x)=>`<button class="opt ${pick<0?'':x===q.a?'ok':x===pick?'no':''}" data-o="${x}" ${pick<0?'':'aria-disabled="true"'}>${o}</button>`).join('');
+      if(fin)h+=`<div class="step"><b>${pick===q.a?'选对了':'该选第 '+(q.a+1)+' 个'}</b><p>${q.e}</p></div>`}
+    else q.s.forEach((s,x)=>{if(k>=x*2)h+=`<div class="step"><b>${s[0]}</b>${k>x*2?`<div>${s[1]}</div>`:''}</div>`});
+    app.innerHTML=top(`练习 ${i+1} / ${D.qs.length}`,1)+`<main><h2>${q.t}</h2>${q.q}${h}${fin?`<div class="step"><button data-go="m/${q.m}/0">回去看“${D.mods[q.m].t}”的讲解</button></div>`:''}</main>`+
+    (fin?`<footer><button data-mark="0">再看看</button><button class="hot" data-mark="1">会了，下一道</button></footer>`
+      :q.o?'':`<footer><button class="hot" id="more">${k%2?'下一步':'想好了，看这一步'}</button></footer>`);
+    fit();
+    const more=document.getElementById('more');
+    if(more)more.onclick=()=>{k++;draw();const a=app.querySelectorAll('.step');a[a.length-1].scrollIntoView({block:'center'})};
+    app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(pick<0){pick=+b.dataset.o;draw()}});
+    app.querySelectorAll('[data-mark]').forEach(b=>b.onclick=()=>{S.q[i]=+b.dataset.mark;save();go(next)});
+  };
+  draw();
+}
+function route(){
+  const [a,x,y]=location.hash.slice(1).split('/');const i=+x,j=+y;
+  if(a==='m'&&D.mods[i]&&D.mods[i].p[j])point(i,j);else if(a==='q'&&D.qs[i])quiz(i);else home();
+  fit();scrollTo(0,0);
+}
+app.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='theme'){S.day=!S.day;save();theme();b.textContent=S.day?'夜间':'白天'}
+  else if(b.dataset.go!==undefined)go(b.dataset.go);
+});
+addEventListener('hashchange',route);theme();route();
+document.fonts&&document.fonts.addEventListener('loadingdone',fit);addEventListener('resize',fit);
+}
+</script>
+</body>
+</html>
