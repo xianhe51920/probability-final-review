@@ -8,45 +8,67 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="katex/katex.min.css">
 <style>
-:root{--bg:#211a2b;--up:#30263d;--ink:#f4ecf0;--dim:#b9abc0;--hot:#f08a6b;--on:#2a1410;--ok:#8fd3b0;--line:#4a3d59;color-scheme:dark}
-:root.day{--bg:#fff;--up:#f5eef7;--ink:#2a1f35;--dim:#6b5c78;--hot:#c2502d;--on:#fff;--ok:#1d7a50;--line:#dccfe2;color-scheme:light}
+:root{--sky1:#10173a;--sky2:#2b2f6b;--bg:#151c42;--up:#212a5a;--up2:#2c3670;--ink:#eef0ff;--dim:#adb5de;--hot:#ffd58a;--on:#3a2608;--pink:#f7a8c4;--ok:#8fe3c4;--line:#343f7c;--hill1:#252c63;--hill2:#1d2455;--hill3:#323b80;--moon:#ffeec2;--star:#fff;color-scheme:dark}
+:root.day{--sky1:#a9d6f7;--sky2:#ffe3ea;--bg:#fff4f6;--up:#fff;--up2:#ffe6ed;--ink:#33294d;--dim:#75698f;--hot:#f0668f;--on:#fff;--pink:#c93a68;--ok:#147a59;--line:#f3d5de;--hill1:#d5dcf5;--hill2:#fbd0dc;--hill3:#fff;--moon:#fff3b8;--star:transparent;color-scheme:light}
+:root.day button.hot{background:#c93a68}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei",system-ui,sans-serif;-webkit-text-size-adjust:100%}
-button,a.row{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
-button{cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:8px 18px;background:var(--up)}
+button,a{font:inherit;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer;border:0;border-radius:24px;min-height:48px;padding:8px 20px;background:var(--up2)}
+button:active,a:active{opacity:.75}
 button:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 button.hot{background:var(--hot);color:var(--on);font-weight:700}
 button:disabled{opacity:.35}
-#app{max-width:640px;min-height:100%;margin:auto;display:flex;flex-direction:column;padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
-header{display:flex;align-items:center;gap:8px;padding:12px 0;color:var(--dim);font-size:15px}
+#app{max-width:640px;min-height:100%;margin:auto;display:flex;flex-direction:column;padding:0 18px}
+header{display:flex;align-items:center;gap:10px;padding:12px 0 6px;color:var(--dim);font-size:15px}
 header span{flex:1}
-header button{min-height:44px;padding:4px 14px;font-size:15px}
-h1{font-size:34px;line-height:1.2;margin:8px 0 4px}
-h2{font-size:27px;line-height:1.3;margin:12px 0 14px}
-h3{font-size:18px;margin:30px 0 4px}
+header button{min-height:44px;padding:4px 16px;font-size:15px;color:var(--ink)}
+.bar{display:flex;gap:5px;padding:4px 0 10px}.bar i{flex:1;height:5px;border-radius:3px;background:var(--up2)}.bar i.on{background:var(--hot)}
+.hero{position:relative;margin:0 -18px;background:linear-gradient(var(--sky1),var(--sky2) 85%);overflow:hidden}
+.hero header{position:absolute;top:0;right:18px}
+.hero svg{display:block;width:100%}
+.hero div{position:absolute;left:22px;top:24px}
+h1{font-size:33px;line-height:1.2;margin:0 0 6px}
+.hero p{font-size:15px;line-height:1.6;margin:0}
+h2{font-size:27px;line-height:1.3;margin:10px 0 14px}
+h3{font-size:20px;margin:28px 0 2px}
 p{margin:0 0 14px}
 .dim{color:var(--dim);font-size:15px}
-.bell{display:block;width:calc(100% + 40px);margin:4px -20px 0}
-a.row{display:flex;gap:12px;align-items:center;min-height:56px;padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none}
-a.row b{flex:1;font-weight:500}
-a.row i{font-style:normal;color:var(--dim);font-size:15px;white-space:nowrap}
-a.row i.ok{color:var(--ok)}a.row i.no{color:var(--hot)}
+.list{background:var(--up);border-radius:22px;padding:4px 18px}
+.row{display:flex;gap:12px;align-items:center;min-height:56px;padding:8px 0}
+.row+.row{border-top:1px solid var(--line)}
+.row b{flex:1;font-weight:500}
+.tag{font-style:normal;color:var(--dim);font-size:14px;white-space:nowrap}
+.tag.ok{color:var(--ok)}.tag.no{color:var(--pink)}
+.pick{display:flex;align-items:center;gap:14px;background:var(--up);border-radius:22px;padding:14px 18px;margin-bottom:10px}
+.pick u{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--up2);color:var(--hot);text-decoration:none;font:italic 23px/1 KaTeX_Math,Georgia,serif}
+.pick b{flex:1;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.tile{display:flex;flex-direction:column;background:var(--up);border-radius:22px;padding:16px}
+.tile u{text-decoration:none;color:var(--pink);font:italic 29px/1.2 KaTeX_Math,Georgia,serif}
+.tile b{text-wrap:balance;font-weight:600;line-height:1.4;margin:6px 0 auto}
+.tile s{display:block;height:6px;border-radius:3px;background:var(--up2);margin-top:8px;overflow:hidden}
+.tile s i{display:block;height:100%;border-radius:3px;background:var(--hot)}
+.tile:last-child:nth-child(odd){grid-column:1/-1}
 main{flex:1;padding-bottom:24px}
-.f{background:var(--up);border-radius:16px;padding:14px 12px;margin:0 0 16px;overflow-x:auto}
+.f{background:var(--up);border-radius:22px;padding:16px 14px;margin:0 0 16px;overflow-x:auto}
 .f .katex-display{margin:8px 0}
+.ask{background:var(--up);border-radius:22px;padding:18px 18px 4px;margin-bottom:14px}
 .katex{font-size:1.1em}
 .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:8px 0}
-.scroll{overflow-x:auto;margin:0 0 16px}
-table{border-collapse:collapse;width:100%;text-align:center}
+.scroll{overflow-x:auto;margin:0 0 16px;border-radius:14px}
+table{border-collapse:collapse;width:100%;text-align:center;background:var(--up)}
 th,td{border:1px solid var(--line);padding:8px 6px}
-th{background:var(--up);font-weight:600}
-.step{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
-.step b{display:block;font-weight:600;margin-bottom:8px}
-.opt{display:block;width:100%;text-align:left;margin-bottom:10px;padding:12px 16px;overflow-x:auto}
-.opt.ok{outline:2px solid var(--ok)}.opt.no{outline:2px solid var(--hot)}
+th{background:var(--up2);font-weight:600}
+.step{padding:6px 4px 10px}
+.step+.step{border-top:1px dashed var(--line);padding-top:16px}
+.step b{display:block;font-weight:600;color:var(--hot);margin-bottom:6px}
+:root.day .step b{color:var(--pink)}
+.opt{display:block;width:100%;text-align:left;margin-bottom:10px;padding:12px 18px;overflow-x:auto;background:var(--up);border:2px solid transparent;border-radius:20px}
+.opt.ok{border-color:var(--ok)}.opt.no{border-color:var(--pink)}
 footer{position:sticky;bottom:0;background:var(--bg);display:flex;gap:10px;padding:12px 0 max(14px,env(safe-area-inset-bottom))}
-footer button{flex:1}footer .hot{flex:2}
+footer button{flex:1;min-height:52px;border-radius:26px}footer .hot{flex:2}
 </style>
 </head>
 <body>
@@ -67,22 +89,32 @@ const nums=()=>D.mods.map((m,i)=>m.p.filter((_,j)=>S.read[i+'-'+j]).length);
 const fit=()=>app.querySelectorAll('.katex-display').forEach(e=>{const k=e.firstElementChild;k.style.fontSize='';if(e.scrollWidth>e.clientWidth)k.style.fontSize=(1.1*e.clientWidth/e.scrollWidth*.98).toFixed(3)+'em'});
 function home(){
   const n=nums(),done=n.reduce((a,b)=>a+b,0),got=D.qs.filter((_,i)=>S.q[i]===1).length;
-  let d='';for(let x=0;x<=400;x+=8)d+=`L${x} ${(150-125*Math.exp(-(((x-200)/75)**2)/2)).toFixed(1)}`;
-  const w=400*done/total;
-  app.innerHTML=top('')+`<main><h1>概率论睡前复习</h1><p class="dim">讲解看了 ${done} / ${total} 条，练习会了 ${got} / ${D.qs.length} 道</p>
-  <svg class="bell" viewBox="0 0 400 160" role="img" aria-label="看过的讲解越多，曲线下面填得越满"><defs><clipPath id="c"><rect width="${w}" height="160"/></clipPath></defs>
-  <path d="M0 150${d}L400 150Z" fill="var(--up)"/><path d="M0 150${d}L400 150Z" fill="var(--hot)" clip-path="url(#c)"/><path d="M0 150H400" stroke="var(--line)" stroke-width="2"/></svg>
-  <h3>换数重做错题</h3><p class="dim">最要紧的排在前面。困了就只做前三道。</p>
-  ${D.qs.map((q,i)=>`<a class="row" href="#q/${i}"><b>${q.t}</b>${S.q[i]===1?'<i class="ok">会了</i>':S.q[i]===0?'<i class="no">再看看</i>':'<i>没做</i>'}</a>`).join('')}
+  const hill=(c,w,h,b)=>{let d=`M0 ${b}`;for(let x=0;x<=400;x+=5)d+=`L${x} ${(b-h*Math.exp(-(((x-c)/w)**2)/2)).toFixed(1)}`;return d+'L400 330L0 330Z'};
+  const main=hill(215,62,118,304);
+  const stars=[[196,40,1.4],[232,66,1.2],[24,206,1.2],[236,112,1.5],[372,190,1.5],[352,214,1.1],[92,212,1.3],[270,146,1.1]].map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]}" fill="var(--star)"/>`).join('');
+  const mark=i=>S.q[i]===1?'<i class="tag ok">会了</i>':S.q[i]===0?'<i class="tag no">再看看</i>':'<i class="tag">没做</i>';
+  const sym=['A∩B','A | B','f (x)','(X, Y)','E (X)','χ²','θ'];
+  app.innerHTML=`<section class="hero"><svg viewBox="0 0 400 330" role="img" aria-label="月夜里的钟形小山，看过的讲解越多，山被照亮得越多"><defs><clipPath id="c"><rect width="${400*done/total}" height="330"/></clipPath><linearGradient id="g" x2="0" y2="1"><stop stop-color="#ffdf9e"/><stop offset="1" stop-color="#f58fb0"/></linearGradient></defs>
+  ${stars}<circle cx="318" cy="128" r="44" fill="var(--moon)" opacity=".14"/><circle cx="318" cy="128" r="30" fill="var(--moon)"/><circle cx="309" cy="121" r="5" fill="#e9c987" opacity=".45"/><circle cx="326" cy="137" r="7" fill="#e9c987" opacity=".35"/>
+  <path d="${hill(60,70,72,300)}" fill="var(--hill1)"/><path d="${hill(370,60,62,300)}" fill="var(--hill2)"/>
+  <path d="${main}" fill="var(--hill3)"/><path d="${main}" fill="url(#g)" clip-path="url(#c)"/>
+  <g fill="#fff6ea"><path d="M239 187c10 3 15-5 9-10" fill="none" stroke="#fff6ea" stroke-width="5" stroke-linecap="round"/><ellipse cx="220" cy="180" rx="24" ry="13"/><path d="M189 174l1-14 9 7zM211 172l-2-13-8 8z"/><ellipse cx="200" cy="177" rx="13" ry="11"/></g>
+  <path d="M192 177q3 3 6 0M202 177q3 3 6 0" fill="none" stroke="#4a3a55" stroke-width="1.6" stroke-linecap="round"/><path d="M198.500 181h3l-1.500 2z" fill="#f08aa8"/><path d="M222 169q5 4 3 10M231 171q4 4 2 9" fill="none" stroke="#f0b98a" stroke-width="3" stroke-linecap="round"/>
+  <g fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity=".7"><path d="M180 156h7l-7 8h7"/><path d="M165 140h9l-9 10h9"/></g></svg>
+  <div><h1>概率论<br>睡前复习</h1><p>讲解看了 ${done} / ${total} 条<br>练习会了 ${got} / ${D.qs.length} 道</p></div>${top('')}</section>
+  <main><h3>今晚先做这三道</h3><p class="dim">最要紧的，困了做完就睡。</p>
+  ${D.qs.slice(0,3).map((q,i)=>`<a class="pick" href="#q/${i}"><u>${['θ','α','F'][i]}</u><b>${q.t}</b>${mark(i)}</a>`).join('')}
   <h3>一条一条看讲解</h3>
-  ${D.mods.map((m,i)=>{let j=m.p.findIndex((_,j)=>!S.read[i+'-'+j]);return `<a class="row" href="#m/${i}/${j<0?0:j}"><b>${m.t}</b><i class="${n[i]===m.p.length?'ok':''}">${n[i]} / ${m.p.length}</i></a>`}).join('')}
+  <div class="grid">${D.mods.map((m,i)=>{const j=m.p.findIndex((_,j)=>!S.read[i+'-'+j]);return `<a class="tile" href="#m/${i}/${j<0?0:j}"><u>${sym[i]}</u><b>${m.t}</b><span class="tag">${n[i]} / ${m.p.length} 条</span><s><i style="width:${100*n[i]/m.p.length}%"></i></s></a>`}).join('')}</div>
+  <h3>其他错题，也换了数</h3><p class="dim">还有精神再做。</p>
+  <div class="list">${D.qs.slice(3).map((q,i)=>`<a class="row" href="#q/${i+3}"><b>${q.t}</b>${mark(i+3)}</a>`).join('')}</div>
   </main>`;
 }
 function point(i,j){
   const m=D.mods[i],p=m.p[j];S.read[i+'-'+j]=1;save();
   const last=j===m.p.length-1,next=last?(i<D.mods.length-1?`m/${i+1}/0`:''):`m/${i}/${j+1}`;
   const prev=j?`m/${i}/${j-1}`:i?`m/${i-1}/${D.mods[i-1].p.length-1}`:'';
-  app.innerHTML=top(`${m.t} ${j+1} / ${m.p.length}`,1)+`<main><h2>${p.t}</h2>${p.b}</main>
+  app.innerHTML=top(`${m.t} ${j+1} / ${m.p.length}`,1)+`<div class="bar">${m.p.map((_,x)=>`<i class="${x<=j?'on':''}"></i>`).join('')}</div><main><h2>${p.t}</h2>${p.b}</main>
   <footer><button data-go="${prev}" ${i||j?'':'disabled'}>上一条</button><button class="hot" data-go="${next}">${last?(next?'下一块':'看完啦'):'下一条'}</button></footer>`;
 }
 function quiz(i){
@@ -94,7 +126,7 @@ function quiz(i){
     if(q.o){h=q.o.map((o,x)=>`<button class="opt ${pick<0?'':x===q.a?'ok':x===pick?'no':''}" data-o="${x}" ${pick<0?'':'aria-disabled="true"'}>${o}</button>`).join('');
       if(fin)h+=`<div class="step"><b>${pick===q.a?'选对了':'该选第 '+(q.a+1)+' 个'}</b><p>${q.e}</p></div>`}
     else q.s.forEach((s,x)=>{if(k>=x*2)h+=`<div class="step"><b>${s[0]}</b>${k>x*2?`<div>${s[1]}</div>`:''}</div>`});
-    app.innerHTML=top(`练习 ${i+1} / ${D.qs.length}`,1)+`<main><h2>${q.t}</h2>${q.q}${h}${fin?`<div class="step"><button data-go="m/${q.m}/0">回去看“${D.mods[q.m].t}”的讲解</button></div>`:''}</main>`+
+    app.innerHTML=top(`练习 ${i+1} / ${D.qs.length}`,1)+`<main><h2>${q.t}</h2><div class="ask">${q.q}</div>${h}${fin?`<div class="step"><button data-go="m/${q.m}/0">回去看“${D.mods[q.m].t}”的讲解</button></div>`:''}</main>`+
     (fin?`<footer><button data-mark="0">再看看</button><button class="hot" data-mark="1">会了，下一道</button></footer>`
       :q.o?'':`<footer><button class="hot" id="more">${k%2?'下一步':'想好了，看这一步'}</button></footer>`);
     fit();
